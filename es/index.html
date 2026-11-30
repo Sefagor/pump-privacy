@@ -153,6 +153,7 @@
   .hero-note b { color: var(--white); font-weight: 600; }
 
   .hero-art { position: relative; height: 560px; max-width: 420px; width: 100%; margin: 0 auto; }
+  @media (max-width: 819px) { .hero-art { display: none; } } /* they would cover the man in scene A; scene B shows the app */
   @media (min-width: 900px) { .hero-art { height: 640px; } }
   .hero-art .phone { position: absolute; width: 62%; }
   .hero-art .front { left: 8%; top: 4%; transform: rotate(-7deg); z-index: 2; }
@@ -267,7 +268,7 @@
   .scene .eyebrow, .scene .stat > span { color: #C9C9C9; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  .motion .scene { padding: 0; min-height: 200vh; display: grid; grid-template: 1fr / minmax(0, 1fr); }
+  .motion .scene { padding: 0; display: grid; grid-template: 1fr / minmax(0, 1fr); }
   .motion .scene .stage { position: sticky; inset: auto; top: 0; height: 100vh; grid-area: 1 / 1; align-self: start; }
   /* Phones: only the background is pinned; the content scrolls over it, so nothing can be cut off. */
   .motion .scene .scene-content { grid-area: 1 / 1; align-self: end; min-height: 100vh; display: flex; align-items: center; padding: 88px 0; }
@@ -275,6 +276,11 @@
   .motion .scene.b .scene-content { display: block; }
   /* Desktop: where the content fits on one screen, it is pinned too. */
   @media (min-width: 820px) { .motion .scene { min-height: 250vh; } }
+  @media (max-width: 819px) { /* short scenes; `phone` in the script sets how fast each one plays */
+    .motion .scene { min-height: 170vh; }
+    .motion .scene.a { min-height: 160vh; }
+    .motion .scene.b .scene-content { margin-top: 118vh; padding: 64px 0; } /* the headline comes in when the rollout is over */
+  }
   @media (min-width: 820px) and (min-height: 600px) {
     .motion .scene.c .scene-content { position: sticky; top: 0; align-self: start; height: 100vh; padding: 64px 0 0; }
   }
@@ -326,7 +332,6 @@
   /* Scene B: an ab rollout rolls a plate along the floor, then the camera moves into that plate until it
      is the backdrop of the screenshots. The content is taller than a screen, so it always scrolls over
      the pinned background. The script sizes and moves .b-cam (the six photos) and .b-plate. */
-  .motion .scene.b { min-height: 270vh; }
   @media (min-width: 820px) { .motion .scene.b { min-height: 320vh; } }
   .scene.b .carousel { margin-bottom: 0; }
   .b-cam { /* soft edges on all sides: they come into view when the camera moves in */
@@ -497,8 +502,8 @@
       </div>
 
       <div class="hero-art" aria-hidden="false">
-        <div class="phone back"><img src="/assets/img/calories.webp" alt="Pantalla de Calorías de Pump: calorías restantes de hoy, anillos de macros y el desayuno registrado" width="720" height="1600" fetchpriority="low"></div>
-        <div class="phone front"><img src="/assets/img/home.webp" alt="Pantalla de Inicio de Pump: el entreno de hoy, el calendario de la semana, el peso y los pasos" width="720" height="1600" fetchpriority="high"></div>
+        <div class="phone back"><picture><source media="(max-width: 819px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="><img src="/assets/img/calories.webp" alt="Pantalla de Calorías de Pump: calorías restantes de hoy, anillos de macros y el desayuno registrado" width="720" height="1600" fetchpriority="low"></picture></div>
+        <div class="phone front"><picture><source media="(max-width: 819px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="><img src="/assets/img/home.webp" alt="Pantalla de Inicio de Pump: el entreno de hoy, el calendario de la semana, el peso y los pasos" width="720" height="1600" fetchpriority="high"></picture></div>
       </div>
     </div></div>
   </section>
@@ -794,7 +799,7 @@
 
   function makeSceneA(section) {
     const find = (q) => section.querySelector(q);
-    const stack = find(".a-stack"), middle = find(".a-middle"), end = find(".a-end"), shade = find(".shade");
+    const stack = find(".a-stack"), middle = find(".a-middle"), end = find(".a-end"), shade = find(".shade"), tint = find(".tint");
     const dust = makeDust(find("canvas"));
     const IMPACT = .7;
     const impact = makeImpact(section, IMPACT, {
@@ -802,19 +807,20 @@
       onRearm: dust.clear,
     });
     return {
-      section,
+      section, phone: .7,
       draw(p) {
-        const pull = span(p, .04, IMPACT);
+        const pull = span(p, innerWidth < 820 ? .18 : .04, IMPACT); // phones: the text has to leave his face first
         const lift = 1 - Math.pow(1 - pull, 1.7); // quick at first, so there is time to see the pull
         stack.style.transform = `translate(-50%, ${lift * -88}vh)`;
         // Three photos of one repetition, each laid over the one before.
         middle.style.opacity = span(pull, .6, .67);
         end.style.opacity = span(pull, .86, .93);
-        shade.style.opacity = span(p, .9, 1) * .4;
+        shade.style.opacity = innerWidth < 820 ? 0 : span(p, .9, 1) * .4;
+        tint.style.opacity = innerWidth < 820 ? 1 - span(pull, .3, 1) * .75 : 1; // phones: the text scrolls away, so the man can be brighter
         impact(p);
       },
       reset() {
-        for (const el of [stack, middle, end, shade]) el.style.cssText = "";
+        for (const el of [stack, middle, end, shade, tint]) el.style.cssText = "";
         dust.clear();
       },
     };
@@ -838,7 +844,7 @@
       onRearm: dust.clear,
     });
     return {
-      section,
+      section, phone: .7,
       draw(p) {
         const t = span(p, .05, .38), zoom = Math.pow(span(p, .4, IMPACT), 1.5);
         const vw = stage.clientWidth, vh = stage.clientHeight, full = plate.offsetWidth / 2;
@@ -902,7 +908,7 @@
     section.classList.add("waiting");
 
     return {
-      section,
+      section, phone: .6,
       draw(p) {
         const fall = Math.pow(span(p, .18, IMPACT), 2); // squared: it speeds up like a real fall
         floor.style.transform = `scale(${1.1 - .1 * span(p, 0, IMPACT)})`;
@@ -956,7 +962,9 @@
     for (const scene of scenes) {
       const r = scene.section.getBoundingClientRect();
       if (r.bottom < -innerHeight || r.top > innerHeight * 2) continue; // far away: nothing to see
-      scene.draw(clamp(-r.top / Math.max(1, r.height - innerHeight)));
+      // Phones: a scene plays over a fixed number of screens (`phone`), however tall its text is.
+      const length = innerWidth < 820 ? scene.phone * scene.section.querySelector(".stage").clientHeight : r.height - innerHeight;
+      scene.draw(clamp(-r.top / Math.max(1, length)));
     }
   }
   const queueDraw = () => { if (!queued) { queued = true; requestAnimationFrame(drawScenes); } };
