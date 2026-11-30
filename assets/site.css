@@ -1,6 +1,6 @@
 /* Shared styles for the text pages (privacy, testers, Impressum) in every language.
    Same palette, font and chrome as the landing page (docs/index.html), so moving between pages
-   doesn't feel like leaving the site. Text lives on beige "paper" because long legal copy reads
+   doesn't feel like leaving the site. Text lives on white because long legal copy reads
    more easily dark-on-light; the title band, navbar and footer stay black like the landing page. */
 
 @font-face {
@@ -19,16 +19,12 @@
   --black: #0E0E0E;
   --black-2: #161616;
   --line-dark: #262626;
-  --beige: #EDE6DA;
-  --paper: #F6F1E8;
-  --line-light: #DDD3C3;
+  --white: #FFFFFF;
+  --white-2: #F6F6F6;
+  --line-light: #E0E0E0;
   --ink: #151515;
-  --ink-soft: #55504A;
-  --cream-soft: #A9A296;
-  --green: #34D399;
-  --orange: #FF8C42;
-  --violet: #7C6FFF;
-  --grad: linear-gradient(120deg, var(--green), var(--orange));
+  --ink-soft: #555555;
+  --gray: #A6A6A6;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -36,19 +32,19 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {
   margin: 0;
   background: var(--black);
-  color: var(--beige);
+  color: var(--white);
   font: 400 16px/1.7 "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; }
-a:focus-visible, .btn:focus-visible, .button:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+a:focus-visible, .btn:focus-visible, .button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 720px) { .container { padding: 0 32px; } }
 
 /* Language switcher (markup owned by tools/site/lang_nav.py), restyled into a slim top strip. */
 body > nav.lang {
   margin: 0; padding: 8px 16px; font-size: .78rem; letter-spacing: .04em;
-  text-align: right; background: var(--black); color: var(--cream-soft);
+  text-align: right; background: var(--black); color: var(--gray);
 }
 body > nav.lang a { margin-left: .9rem; opacity: .75; }
 
@@ -68,21 +64,18 @@ body > nav.lang a { margin-left: .9rem; opacity: .75; }
 .btn, .button {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 13px 24px; border-radius: 999px;
-  background: var(--grad); color: var(--black);
+  background: var(--white); color: var(--black);
   font-weight: 700; text-decoration: none; letter-spacing: -.01em;
   transition: transform .25s ease, box-shadow .25s ease;
-  box-shadow: 0 6px 24px -10px rgba(52, 211, 153, .55);
 }
-.btn:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -10px rgba(255, 140, 66, .6); }
+.btn:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .55); }
 
 /* ── Title band ── */
 .page-hero { position: relative; padding: 64px 0 56px; overflow: hidden; }
 @media (min-width: 720px) { .page-hero { padding: 96px 0 80px; } }
 .page-hero::before { /* a faint version of the landing page's glow */
   content: ""; position: absolute; right: -10%; top: -40%; width: 60%; height: 180%;
-  background:
-    radial-gradient(closest-side at 40% 50%, rgba(52, 211, 153, .16), transparent),
-    radial-gradient(closest-side at 70% 60%, rgba(124, 111, 255, .16), transparent);
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .08), transparent);
   filter: blur(30px); pointer-events: none;
 }
 .page-hero .container { position: relative; max-width: calc(46rem + 64px); }
@@ -90,11 +83,11 @@ body > nav.lang a { margin-left: .9rem; opacity: .75; }
   margin: 0; font-size: clamp(2.2rem, 7vw, 3.6rem); font-weight: 800;
   letter-spacing: -.035em; line-height: 1.05;
 }
-.page-hero p { margin: 18px 0 0; font-size: 1.05rem; font-weight: 300; color: var(--cream-soft); }
-.page-hero .rule { height: 2px; width: 56px; border-radius: 2px; background: var(--grad); margin-top: 28px; }
+.page-hero p { margin: 18px 0 0; font-size: 1.05rem; font-weight: 300; color: var(--gray); }
+.page-hero .rule { height: 2px; width: 56px; border-radius: 2px; background: currentColor; margin-top: 28px; }
 
 /* ── Text on paper ── */
-.doc { background: var(--beige); color: var(--ink); padding: 56px 0 96px; }
+.doc { background: var(--white); color: var(--ink); padding: 56px 0 96px; }
 @media (min-width: 720px) { .doc { padding: 80px 0 128px; } }
 .doc .container { max-width: calc(46rem + 64px); }
 .doc h2 {
@@ -107,10 +100,11 @@ body > nav.lang a { margin-left: .9rem; opacity: .75; }
 .doc p { margin: 0 0 1rem; }
 .doc ul, .doc ol { padding-left: 1.2rem; margin: 0 0 1rem; }
 .doc li { margin: .5rem 0; }
-.doc li::marker { color: #1A6B4E; font-weight: 700; }
+.doc li::marker { color: #555555; font-weight: 700; }
 .doc a { text-decoration-color: rgba(21, 21, 21, .35); text-underline-offset: 3px; }
 .doc a:hover { text-decoration-color: currentColor; }
-.doc .button { color: var(--black); margin: .5rem 0; }
+.doc .btn, .doc .button { background: var(--ink); color: var(--white); }
+.doc .button { margin: .5rem 0; }
 .doc strong { font-weight: 700; }
 .doc address { font-style: normal; line-height: 1.8; margin-bottom: 1rem; }
 .muted, .updated { color: var(--ink-soft); }
@@ -120,24 +114,24 @@ body > nav.lang a { margin-left: .9rem; opacity: .75; }
 /* Callouts: .note on the privacy page, .card on the testers page. */
 .doc .note, .doc .card {
   position: relative; margin: 1.75rem 0; padding: 1.25rem 1.4rem 1.25rem 1.6rem;
-  background: var(--paper); border: 1px solid var(--line-light); border-radius: 18px; overflow: hidden;
+  background: var(--white-2); border: 1px solid var(--line-light); border-radius: 18px; overflow: hidden;
 }
 .doc .note::before, .doc .card::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--grad);
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--ink);
 }
 
 /* Tables (the privacy page's data tables). The page's own .wrap scrolls them sideways on phones. */
-.doc .wrap { overflow-x: auto; margin: 1.25rem 0; border-radius: 14px; border: 1px solid var(--line-light); background: var(--paper); }
+.doc .wrap { overflow-x: auto; margin: 1.25rem 0; border-radius: 14px; border: 1px solid var(--line-light); background: var(--white-2); }
 .doc table { border-collapse: collapse; width: 100%; font-size: .93rem; }
 .doc th, .doc td { border-bottom: 1px solid var(--line-light); padding: .7rem .85rem; text-align: left; vertical-align: top; }
 .doc tr:last-child td { border-bottom: 0; }
 .doc th { font-weight: 700; background: rgba(21, 21, 21, .04); }
 
 /* ── Footer ── */
-footer.site { padding: 56px 0 48px; border-top: 1px solid var(--line-dark); font-size: .9rem; color: var(--cream-soft); }
+footer.site { padding: 56px 0 48px; border-top: 1px solid var(--line-dark); font-size: .9rem; color: var(--gray); }
 footer.site .container { display: grid; gap: 28px; }
 @media (min-width: 820px) { footer.site .container { grid-template-columns: auto 1fr auto; align-items: center; } }
 .foot-links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
 @media (min-width: 820px) { .foot-links { justify-content: center; } }
 .foot-links a { text-decoration: none; transition: color .2s; }
-.foot-links a:hover { color: var(--beige); }
+.foot-links a:hover { color: var(--white); }

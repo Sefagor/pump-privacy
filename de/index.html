@@ -45,24 +45,18 @@
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
   }
 
-  /* The palette follows the app: its background is #0F0F0F, and the three accents are the app's own
-     chart colours (ui/theme/Color.kt) — emerald for workouts, orange for calories, violet for weight. */
+  /* Black and white only. The app screenshots are the one place with colour, so they stand out. */
   :root {
     color-scheme: dark;
     --black: #0E0E0E;
     --black-2: #161616;
     --line-dark: #262626;
-    --beige: #EDE6DA;
-    --beige-2: #F6F1E8;
-    --line-light: #DDD3C3;
+    --white: #FFFFFF;
+    --white-2: #F6F6F6;
+    --line-light: #E0E0E0;
     --ink: #151515;
-    --ink-soft: #55504A;
-    --cream-soft: #A9A296;
-    --green: #34D399;
-    --orange: #FF8C42;
-    --violet: #7C6FFF;
-    --grad: linear-gradient(120deg, var(--green), var(--orange));
-    --grad-cool: linear-gradient(120deg, var(--violet), var(--orange));
+    --ink-soft: #555555;
+    --gray: #A6A6A6;
     --radius: 22px;
     --max: 1120px;
   }
@@ -71,7 +65,7 @@
   body {
     margin: 0;
     background: var(--black);
-    color: var(--beige);
+    color: var(--white);
     font: 400 16px/1.6 "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
@@ -87,7 +81,7 @@
      `body > nav.lang` outranks the generated `.lang` rule without touching the script. */
   body > nav.lang {
     margin: 0; padding: 8px 16px; font-size: .78rem; letter-spacing: .04em;
-    text-align: right; background: var(--black); color: var(--cream-soft);
+    text-align: right; background: var(--black); color: var(--gray);
   }
   body > nav.lang a { margin-left: .9rem; opacity: .75; }
 
@@ -107,8 +101,8 @@
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
   .brand img { width: 30px; height: 30px; border-radius: 8px; }
   .nav-links { display: none; gap: 28px; margin-left: auto; font-size: .92rem; }
-  .nav-links a { text-decoration: none; color: var(--cream-soft); transition: color .2s; }
-  .nav-links a:hover { color: var(--beige); }
+  .nav-links a { text-decoration: none; color: var(--gray); transition: color .2s; }
+  .nav-links a:hover { color: var(--white); }
   .nav .btn { margin-left: auto; padding: 10px 18px; font-size: .9rem; }
   @media (min-width: 820px) {
     .nav-links { display: flex; }
@@ -119,32 +113,30 @@
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 15px 26px; border-radius: 999px;
-    background: var(--grad); color: var(--black);
+    background: var(--white); color: var(--black);
     font-weight: 700; text-decoration: none; letter-spacing: -.01em;
     transition: transform .25s ease, box-shadow .25s ease;
-    box-shadow: 0 6px 24px -10px rgba(52, 211, 153, .55);
   }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -10px rgba(255, 140, 66, .6); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .55); }
+  .light .btn { background: var(--ink); color: var(--white); }
   .btn svg { width: 20px; height: 20px; }
-  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
-  .link-quiet { text-decoration: none; font-weight: 600; color: var(--cream-soft); transition: color .2s; }
-  .link-quiet:hover { color: var(--beige); }
+  .btn:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .link-quiet { text-decoration: none; font-weight: 600; color: var(--gray); transition: color .2s; }
+  .link-quiet:hover { color: var(--white); }
 
   /* ── Sections ─────────────────────────────────────────────────────────── */
   section { padding: 88px 0; }
   @media (min-width: 720px) { section { padding: 128px 0; } }
-  .light { background: var(--beige); color: var(--ink); }
+  .light { background: var(--white); color: var(--ink); }
   .eyebrow {
     display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .16em;
-    text-transform: uppercase; background: var(--grad); -webkit-background-clip: text;
-    background-clip: text; color: transparent; margin-bottom: 18px;
+    text-transform: uppercase; color: var(--gray); margin-bottom: 18px;
   }
-  /* On beige the bright accents fail contrast, so light sections use deeper shades of the same hues. */
-  .light .eyebrow { background: none; color: #1A6B4E; }
+  .light .eyebrow { color: var(--ink-soft); }
   .h2 { font-size: clamp(2rem, 6vw, 3.4rem); max-width: 16ch; }
-  .lead { margin-top: 18px; font-size: 1.05rem; font-weight: 300; color: var(--cream-soft); max-width: 44ch; }
+  .lead { margin-top: 18px; font-size: 1.05rem; font-weight: 300; color: var(--gray); max-width: 44ch; }
   .light .lead { color: var(--ink-soft); }
-  .rule { height: 2px; width: 56px; border-radius: 2px; background: var(--grad); margin: 26px 0 0; }
+  .rule { height: 2px; width: 56px; border-radius: 2px; background: currentColor; margin: 26px 0 0; }
 
   /* ── Hero ─────────────────────────────────────────────────────────────── */
   .hero { padding: 40px 0 96px; overflow: hidden; }
@@ -154,22 +146,14 @@
     .hero .wrap { grid-template-columns: 1.05fr .95fr; }
   }
   .hero h1 { font-size: clamp(3rem, 11vw, 5.6rem); }
-  .hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero h1 span { color: #B9B9B9; }
   .hero .lead { font-size: 1.15rem; }
   .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 36px; }
-  .hero-note { margin-top: 22px; font-size: .85rem; color: var(--cream-soft); }
-  .hero-note b { color: var(--beige); font-weight: 600; }
+  .hero-note { margin-top: 22px; font-size: .85rem; color: var(--gray); }
+  .hero-note b { color: var(--white); font-weight: 600; }
 
   .hero-art { position: relative; height: 560px; max-width: 420px; width: 100%; margin: 0 auto; }
   @media (min-width: 900px) { .hero-art { height: 640px; } }
-  .glow {
-    position: absolute; inset: 12% 2% 8%; border-radius: 50%;
-    background:
-      radial-gradient(closest-side at 35% 40%, rgba(52, 211, 153, .45), transparent),
-      radial-gradient(closest-side at 70% 65%, rgba(124, 111, 255, .45), transparent),
-      radial-gradient(closest-side at 55% 85%, rgba(255, 140, 66, .32), transparent);
-    filter: blur(40px);
-  }
   .hero-art .phone { position: absolute; width: 62%; }
   .hero-art .front { left: 8%; top: 4%; transform: rotate(-7deg); z-index: 2; }
   .hero-art .back { right: 0; top: 16%; transform: rotate(6deg); opacity: .9; }
@@ -192,14 +176,14 @@
   @media (min-width: 1000px) { .features { grid-template-columns: repeat(4, 1fr); } }
   .feature {
     position: relative; padding: 30px 26px 32px; border-radius: var(--radius);
-    background: var(--beige-2); border: 1px solid var(--line-light); overflow: hidden;
+    background: var(--white-2); border: 1px solid var(--line-light); overflow: hidden;
     transition: transform .3s ease, box-shadow .3s ease;
   }
-  .feature:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(40, 30, 10, .35); }
-  .feature::before { content: ""; position: absolute; left: 26px; right: 26px; top: 0; height: 2px; background: var(--accent, var(--grad)); border-radius: 0 0 2px 2px; }
+  .feature:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .35); }
+  .feature::before { content: ""; position: absolute; left: 26px; right: 26px; top: 0; height: 2px; background: var(--ink); border-radius: 0 0 2px 2px; }
   .icon {
     width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
-    background: var(--ink); color: var(--beige); margin-bottom: 22px;
+    background: var(--ink); color: var(--white); margin-bottom: 22px;
   }
   .icon svg { width: 22px; height: 22px; }
   .feature h3 { font-size: 1.2rem; letter-spacing: -.02em; }
@@ -211,7 +195,7 @@
   @media (min-width: 820px) { .arrows { display: flex; } }
   .arrows button {
     width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-dark);
-    background: transparent; color: var(--beige); cursor: pointer; display: grid; place-items: center;
+    background: transparent; color: var(--white); cursor: pointer; display: grid; place-items: center;
     transition: border-color .2s, background-color .2s;
   }
   .arrows button:hover { border-color: #444; background: var(--black-2); }
@@ -232,13 +216,13 @@
   @media (min-width: 720px) { .shot { width: 260px; } }
   .shot:nth-child(even) { margin-top: 36px; }
   .shot figcaption { margin-top: 20px; font-weight: 600; font-size: .98rem; letter-spacing: -.01em; }
-  .shot figcaption small { display: block; margin-top: 2px; font-weight: 400; font-size: .85rem; color: var(--cream-soft); }
+  .shot figcaption small { display: block; margin-top: 2px; font-weight: 400; font-size: .85rem; color: var(--gray); }
   .tag {
     display: inline-block; vertical-align: 2px; margin-left: 6px; padding: 2px 8px; border-radius: 999px;
     font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-    color: var(--black); background: var(--grad-cool);
+    color: var(--black); background: var(--white);
   }
-  .swipe-hint { margin-top: 4px; font-size: .82rem; color: var(--cream-soft); }
+  .swipe-hint { margin-top: 4px; font-size: .82rem; color: var(--gray); }
   @media (min-width: 820px) { .swipe-hint { display: none; } }
 
   /* ── How it works ─────────────────────────────────────────────────────── */
@@ -247,7 +231,7 @@
   .step { padding-top: 26px; border-top: 1px solid var(--line-light); }
   .num {
     display: block; font-size: 3rem; font-weight: 800; letter-spacing: -.05em; line-height: 1;
-    background: linear-gradient(120deg, #5B4FE0, #B04E16); -webkit-background-clip: text; background-clip: text; color: transparent;
+    color: var(--ink);
   }
   .step h3 { margin-top: 18px; font-size: 1.3rem; letter-spacing: -.02em; }
   .step p { margin-top: 10px; color: var(--ink-soft); }
@@ -257,33 +241,189 @@
   @media (min-width: 820px) { .stats { grid-template-columns: repeat(4, 1fr); } }
   .stat strong {
     display: block; font-size: clamp(2.6rem, 8vw, 4rem); font-weight: 800; letter-spacing: -.05em; line-height: 1;
-    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+    font-variant-numeric: tabular-nums;
   }
-  .stat:nth-child(even) strong { background-image: var(--grad-cool); }
-  .stat span { display: block; margin-top: 12px; color: var(--cream-soft); font-size: .95rem; }
+  .stat > span { display: block; margin-top: 12px; color: var(--gray); font-size: .95rem; }
   .privacy-line {
     display: flex; align-items: center; gap: 14px; margin-top: 72px; padding: 22px 24px;
     border-radius: var(--radius); border: 1px solid var(--line-dark); background: var(--black-2);
-    color: var(--cream-soft); font-size: .95rem;
+    color: var(--gray); font-size: .95rem;
   }
-  .privacy-line b { color: var(--beige); font-weight: 700; }
-  .privacy-line svg { flex: 0 0 auto; width: 22px; height: 22px; color: var(--green); }
+  .privacy-line b { color: var(--white); font-weight: 700; }
+  .privacy-line svg { flex: 0 0 auto; width: 22px; height: 22px; color: var(--white); }
+
+  /* ── Scroll scenes ────────────────────────────────────────────────────── */
+  /* A scene is a section whose .stage (the background) stays put while the section scrolls by.
+     Without html.motion (no JS, or the visitor asked for less motion) nothing is pinned and the
+     layers sit in their final positions, so the CSS below IS the last frame. */
+  .scene { position: relative; isolation: isolate; --amp: 5px; }
+  @media (min-width: 820px) { .scene { --amp: 10px; } }
+  .scene .stage { position: absolute; inset: 0; z-index: -1; overflow: hidden; overflow: clip; background: #070707; }
+  /* Layers reach past the edges so the shake never shows a gap. */
+  .scene .layer { position: absolute; inset: -14px; background-position: center; background-size: cover; }
+  .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .scene .tint { background: linear-gradient(180deg, rgba(7, 7, 7, .55), rgba(7, 7, 7, .5)); }
+  @media (min-width: 820px) { .scene .tint { background: linear-gradient(180deg, rgba(7, 7, 7, .5), rgba(7, 7, 7, .3) 45%, rgba(7, 7, 7, .6)); } }
+  .scene .eyebrow, .scene .stat > span { color: #C9C9C9; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .motion .scene { padding: 0; min-height: 200vh; display: grid; grid-template: 1fr / minmax(0, 1fr); }
+  .motion .scene .stage { position: sticky; inset: auto; top: 0; height: 100vh; grid-area: 1 / 1; align-self: start; }
+  /* Phones: only the background is pinned; the content scrolls over it, so nothing can be cut off. */
+  .motion .scene .scene-content { grid-area: 1 / 1; align-self: end; min-height: 100vh; display: flex; align-items: center; padding: 88px 0; }
+  .motion .scene .scene-content > .wrap { width: 100%; }
+  .motion .scene.b .scene-content { display: block; }
+  /* Desktop: where the content fits on one screen, it is pinned too. */
+  @media (min-width: 820px) { .motion .scene { min-height: 250vh; } }
+  @media (min-width: 820px) and (min-height: 600px) {
+    .motion .scene.c .scene-content { position: sticky; top: 0; align-self: start; height: 100vh; padding: 64px 0 0; }
+  }
+
+  /* Photos of people: full size on desktop; on phones smaller, at the bottom, fading into black,
+     because a wide photo stretched over a tall screen would cut the arms off. */
+  .scene .pose { position: absolute; inset: 38% 0 0; background-position: center bottom; background-size: cover; }
+  .scene .fade { position: absolute; inset: 38% 0 auto; height: 22%; background: linear-gradient(180deg, #070707, transparent); }
+  .scene .shade { position: absolute; inset: -14px; background: #070707; opacity: 0; }
+  @media (min-width: 820px) {
+    .scene .pose { inset: 8vh -14px -14px; mask-image: linear-gradient(180deg, transparent, #000 12%); } /* heads stay below the navbar */
+    .scene .fade { display: none; }
+  }
+  .a-stack { background-image: url(/assets/img/scenes/a1-stack-s.webp); }
+  .a-start { background-image: url(/assets/img/scenes/a3-start-s.webp); }
+  .a-middle { background-image: url(/assets/img/scenes/a2-middle-s.webp); }
+  .a-end { background-image: url(/assets/img/scenes/a4-end-s.webp); }
+  @media (min-width: 820px) {
+    .a-stack { background-image: url(/assets/img/scenes/a1-stack.webp); }
+    .a-start { background-image: url(/assets/img/scenes/a3-start.webp); }
+    .a-middle { background-image: url(/assets/img/scenes/a2-middle.webp); }
+    .a-end { background-image: url(/assets/img/scenes/a4-end.webp); }
+  }
+
+  /* Scene A: pulling the bar down lifts the weight stack away from the screen. The stack hangs by its
+     bottom edge, which rests near the top of the panel in the last frame. */
+  .hero.scene { overflow: visible; margin-top: -64px; padding-top: 104px; } /* reaches up behind the navbar */
+  .motion .hero.scene { padding: 0; }
+  .motion .scene.a .scene-content { align-self: start; padding: 104px 0 96px; overflow-x: hidden; overflow-x: clip; }
+  @media (min-width: 900px) and (min-height: 800px) {
+    .motion .scene.a .scene-content { position: sticky; top: 0; height: 100vh; min-height: 0; padding: 64px 0 0; }
+  }
+  .a-stack {
+    position: absolute; left: 50%; bottom: calc(100% - 12vh); width: max(106vw, 130vh); aspect-ratio: 1.157;
+    background-position: center; background-size: 100% 100%; transform: translateX(-50%);
+  }
+  .motion .a-stack { bottom: -6px; animation: breathe 4s ease-in-out infinite alternate; }
+  @keyframes breathe { to { translate: 0 2px; } }
+  .a-stack::after { /* the stack's shadow on what's behind it */
+    content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12vh;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .85), transparent);
+  }
+  .scene.a .tint { background: linear-gradient(180deg, rgba(7, 7, 7, .62), rgba(7, 7, 7, .5) 60%, rgba(7, 7, 7, .3)); }
+  .scene.a .lead, .scene.a .hero-note, .scene.a .link-quiet { color: #D0D0D0; }
+  @media (min-width: 820px) {
+    .scene.a .tint { background: linear-gradient(90deg, rgba(7, 7, 7, .8), rgba(7, 7, 7, .62) 38%, rgba(7, 7, 7, .2) 52%, rgba(7, 7, 7, .45)); }
+  }
+
+  /* Scene B: an ab rollout rolls a plate along the floor, then the camera moves into that plate until it
+     is the backdrop of the screenshots. The content is taller than a screen, so it always scrolls over
+     the pinned background. The script sizes and moves .b-cam (the six photos) and .b-plate. */
+  .motion .scene.b { min-height: 270vh; }
+  @media (min-width: 820px) { .motion .scene.b { min-height: 320vh; } }
+  .scene.b .carousel { margin-bottom: 0; }
+  .b-cam { /* soft edges on all sides: they come into view when the camera moves in */
+    position: absolute; inset: 0;
+    mask-image: linear-gradient(180deg, transparent, #000 10% 95%, transparent);
+  }
+  .motion .b-cam { inset: 0 auto auto 0; will-change: transform; }
+  .scene.b .b-cam .pose { inset: 0; mask-image: linear-gradient(90deg, transparent, #000 6% 93%, transparent); background-size: cover; }
+  .b-cam .pose:nth-child(1) { background-image: url(/assets/img/scenes/b-roll-1-s.webp); }
+  .b-cam .pose:nth-child(2) { background-image: url(/assets/img/scenes/b-roll-2-s.webp); }
+  .b-cam .pose:nth-child(3) { background-image: url(/assets/img/scenes/b-roll-3-s.webp); }
+  .b-cam .pose:nth-child(4) { background-image: url(/assets/img/scenes/b-roll-4-s.webp); }
+  .b-cam .pose:nth-child(5) { background-image: url(/assets/img/scenes/b-roll-5-s.webp); }
+  .b-cam .pose:nth-child(6) { background-image: url(/assets/img/scenes/b-roll-6-s.webp); }
+  @media (min-width: 820px) {
+    .b-cam .pose:nth-child(1) { background-image: url(/assets/img/scenes/b-roll-1.webp); }
+    .b-cam .pose:nth-child(2) { background-image: url(/assets/img/scenes/b-roll-2.webp); }
+    .b-cam .pose:nth-child(3) { background-image: url(/assets/img/scenes/b-roll-3.webp); }
+    .b-cam .pose:nth-child(4) { background-image: url(/assets/img/scenes/b-roll-4.webp); }
+    .b-cam .pose:nth-child(5) { background-image: url(/assets/img/scenes/b-roll-5.webp); }
+    .b-cam .pose:nth-child(6) { background-image: url(/assets/img/scenes/b-roll-6.webp); }
+  }
+  .b-plate {
+    --d: max(122vw, 122vh);
+    position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+    will-change: transform;
+  }
+  .b-plate .spin { position: absolute; inset: 0; background: center / contain no-repeat; will-change: transform; }
+  .b-plate .spin { background-image: url(/assets/img/scenes/p1-plate-s.webp), radial-gradient(circle closest-side, #050505 14%, transparent 14.5%); }
+  @media (min-width: 820px) {
+    .b-plate .spin { background-image: url(/assets/img/scenes/p1-plate.webp), radial-gradient(circle closest-side, #050505 14%, transparent 14.5%); }
+  }
+  .b-plate svg { /* text styles sit here because the <use> copies only inherit */
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    font: 800 11px "Manrope", sans-serif; letter-spacing: .18em; text-anchor: middle; fill: rgba(255, 255, 255, .13);
+  }
+  .b-plate .dark { position: absolute; inset: 1.5%; border-radius: 50%; background: #000; opacity: 0; }
+  .b-plate .sleeve { /* the end of the bar, in the plate's hole while it is still on the bar */
+    position: absolute; inset: 43.9%; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle at 60% 38%, #2a2a2a 0 42%, #8d8d8d 46% 56%, #3b3b3b 60% 82%, #151515);
+  }
+  .settle { animation: settle .32s ease-out; }
+  @keyframes settle { 30% { translate: 6px 0; } 65% { translate: -3px 0; } }
+  .scene.b .tint { background: linear-gradient(180deg, rgba(7, 7, 7, .45), rgba(7, 7, 7, .35)); }
+  .scene.b .swipe-hint, .scene.b .shot figcaption small { color: #C9C9C9; }
+  .scene.b .arrows button { border-color: #555; background: rgba(7, 7, 7, .4); }
+
+  /* Scene C: a plate drops onto the gym floor. Photos: tools/site/gen_scenes.py + make_scenes.py.
+     They only load once the scene is near the viewport (.near, set by the script). */
+  .c-floor { background-image: url(/assets/img/scenes/c1-floor-s.webp); transform-origin: 50% 40%; }
+  .c-shadow {
+    position: absolute; left: 50%; top: 88%; width: 110vmax; height: 26vmax; margin: -13vmax 0 0 -55vmax;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .95), rgba(0, 0, 0, .6) 55%, transparent);
+  }
+  /* Landed, the plate is wider and taller than the panel, so it fills any screen shape. */
+  .c-plate {
+    --d: max(118vw, 118vh);
+    position: absolute; left: 50%; top: 8%; width: var(--d); height: var(--d); margin-left: calc(var(--d) / -2);
+    will-change: transform;
+  }
+  .c-plate div { position: absolute; inset: 0; background: center / contain no-repeat; }
+  .c-plate .face {
+    /* The dark disc sits behind the centre hole, so the bright floor doesn't shine through the text. */
+    background-image: url(/assets/img/scenes/p1-plate-s.webp), radial-gradient(circle closest-side, rgba(0, 0, 0, .8) 14%, transparent 14.5%);
+  }
+  .c-plate .tumble { background-image: url(/assets/img/scenes/p2-plate-tilted-s.webp); visibility: hidden; }
+  @media (min-width: 820px) {
+    .c-floor { background-image: url(/assets/img/scenes/c1-floor.webp); }
+    .c-plate .face { background-image: url(/assets/img/scenes/p1-plate.webp), radial-gradient(circle closest-side, rgba(0, 0, 0, .8) 14%, transparent 14.5%); }
+    .c-plate .tumble { background-image: url(/assets/img/scenes/p2-plate-tilted.webp); }
+  }
+  .js .scene:not(.near) .stage div, .js .scene.a:not(.late) .pose { background-image: none; }
+  .shake { animation: shake .15s linear; }
+  @keyframes shake {
+    20% { transform: translate(calc(var(--amp) * -1), var(--amp)); }
+    45% { transform: translate(var(--amp), calc(var(--amp) * -.7)); }
+    70% { transform: translate(calc(var(--amp) * -.5), calc(var(--amp) * .4)); }
+  }
+  /* Numbers wait for the impact, then appear and count up. */
+  .stat { transition: opacity .25s; }
+  .motion .scene.waiting .stat { opacity: 0; }
 
   /* ── Final CTA ────────────────────────────────────────────────────────── */
   .final { text-align: center; }
   .final .h2 { margin: 0 auto; }
   .final .lead { margin-left: auto; margin-right: auto; }
-  .final .btn { margin-top: 40px; color: var(--black); }
+  .final .btn { margin-top: 40px; }
   .final .rule { margin: 28px auto 0; }
 
   /* ── Footer ───────────────────────────────────────────────────────────── */
-  footer { padding: 56px 0 48px; border-top: 1px solid var(--line-dark); font-size: .9rem; color: var(--cream-soft); }
+  footer { padding: 56px 0 48px; border-top: 1px solid var(--line-dark); font-size: .9rem; color: var(--gray); }
   footer .wrap { display: grid; gap: 28px; }
   @media (min-width: 820px) { footer .wrap { grid-template-columns: auto 1fr auto; align-items: center; } }
   .foot-links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
   @media (min-width: 820px) { .foot-links { justify-content: center; } }
   .foot-links a { text-decoration: none; transition: color .2s; }
-  .foot-links a:hover { color: var(--beige); }
+  .foot-links a:hover { color: var(--white); }
 
   /* ── Scroll reveal ────────────────────────────────────────────────────── */
   /* Only hidden when JS is running (html.js), so the page never ends up blank without it. */
@@ -298,7 +438,11 @@
     .btn, .feature { transition: none; }
   }
 </style>
-<script>document.documentElement.classList.add("js")</script>
+<script>
+  document.documentElement.classList.add("js");
+  // Scroll scenes are opt-out: no pinning or shaking for visitors who asked for less motion.
+  document.documentElement.classList.toggle("motion", !matchMedia("(prefers-reduced-motion: reduce)").matches);
+</script>
 </head>
 <body>
 <!-- lang:nav -->
@@ -326,8 +470,18 @@
 <main id="top">
 
   <!-- 1 · Hero -->
-  <section class="hero">
-    <div class="wrap">
+  <section class="hero scene a" id="scene-a">
+    <div class="stage" aria-hidden="true">
+      <div class="pose a-start"></div>
+      <div class="pose a-middle"></div>
+      <div class="pose a-end"></div>
+      <div class="fade"></div>
+      <div class="a-stack"></div>
+      <div class="layer tint"></div>
+      <div class="shade"></div>
+      <canvas></canvas>
+    </div>
+    <div class="scene-content"><div class="wrap">
       <div>
         <span class="eyebrow reveal">Gym- &amp; Kalorien-Tracker für Android</span>
         <h1 class="reveal d1">Jede Woche<br><span>stärker.</span></h1>
@@ -343,11 +497,10 @@
       </div>
 
       <div class="hero-art" aria-hidden="false">
-        <div class="glow" aria-hidden="true"></div>
         <div class="phone back"><img src="/assets/img/calories.webp" alt="Kalorien-Bildschirm von Pump: verbleibende Kalorien heute, Makro-Ringe und das Frühstück" width="720" height="1600" fetchpriority="low"></div>
         <div class="phone front"><img src="/assets/img/home.webp" alt="Startbildschirm von Pump: heutiges Workout, Wochenkalender, Körpergewicht und Schritte" width="720" height="1600" fetchpriority="high"></div>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <!-- 2 · Features -->
@@ -357,22 +510,22 @@
       <h2 class="h2 reveal d1">Alles, was zählt. Nichts, was ablenkt.</h2>
 
       <div class="features">
-        <article class="feature reveal" style="--accent: var(--green)">
+        <article class="feature reveal">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></div>
           <h3>Mit Plan trainieren</h3>
-          <p>Starte eins von 52 Programmen oder baue dein eigenes und trage Sätze, Wiederholungen und Pausen direkt ein.</p>
+          <p>Starte eins von 49 Programmen oder baue dein eigenes und trage Sätze, Wiederholungen und Pausen direkt ein.</p>
         </article>
-        <article class="feature reveal d1" style="--accent: var(--orange)">
+        <article class="feature reveal d1">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 3 6 6.2 6 9.6A6 6 0 0 1 6 12.6C6 9.2 8.5 6 12 3z"/><path d="M12 13.5a2.2 2.2 0 0 0-2 2.2"/></svg></div>
           <h3>Essen nach Ziel</h3>
           <p>Scanne einen Barcode oder suche ein Lebensmittel, sieh alle Makros und erhalte Ziele, die für dich berechnet werden.</p>
         </article>
-        <article class="feature reveal d2" style="--accent: var(--violet)">
+        <article class="feature reveal d2">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5.5-5.5 4 4L21 7"/><path d="M15 7h6v6"/></svg></div>
           <h3>Sehen, dass es wirkt</h3>
           <p>Gewicht, Maße und jeden Montag ein Wochenbericht darüber, was sich wirklich verändert hat.</p>
         </article>
-        <article class="feature reveal d3" style="--accent: linear-gradient(90deg, var(--violet), var(--green))">
+        <article class="feature reveal d3">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
           <h3>Privat ab Werk</h3>
           <p>Keine Werbung, keine Analyse, keine Tracker. Deine Einträge bleiben auf deinem Handy, außer du schaltest Sync ein.</p>
@@ -382,7 +535,22 @@
   </section>
 
   <!-- 3 · Showcase -->
-  <section id="app">
+  <section class="scene b" id="scene-b">
+    <div class="stage" aria-hidden="true">
+      <div class="b-cam">
+        <div class="pose"></div><div class="pose"></div><div class="pose"></div><div class="pose"></div><div class="pose"></div><div class="pose"></div>
+      </div>
+      <div class="shade"></div>
+      <div class="b-plate"><div class="spin">
+        <svg viewBox="0 0 200 200">
+          <g id="plate-word"><text x="100" y="44">PUMP</text></g>
+          <use href="#plate-word" transform="rotate(90 100 100)"/><use href="#plate-word" transform="rotate(180 100 100)"/><use href="#plate-word" transform="rotate(270 100 100)"/>
+        </svg>
+      </div><div class="dark"></div><div class="sleeve"></div></div>
+      <div class="layer tint"></div>
+      <canvas></canvas>
+    </div>
+    <div class="scene-content" id="app">
     <div class="wrap showcase-head">
       <div>
         <span class="eyebrow reveal">Die App</span>
@@ -406,7 +574,7 @@
       </figure>
       <figure class="shot">
         <div class="phone"><img src="/assets/img/programs.webp" alt="Workouts: aktives Programm und gespeicherte Workouts" width="720" height="1600" loading="lazy"></div>
-        <figcaption>Programme, die zu deiner Woche passen<small>52 startklar oder dein eigenes</small></figcaption>
+        <figcaption>Programme, die zu deiner Woche passen<small>49 startklar oder dein eigenes</small></figcaption>
       </figure>
       <figure class="shot">
         <div class="phone"><img src="/assets/img/report.webp" alt="Wochenbericht: Punkte für Training, Ernährung und Bewegung, dazu persönliche Bestleistungen" width="720" height="1600" loading="lazy"></div>
@@ -420,6 +588,7 @@
         <div class="phone"><img src="/assets/img/analyses.webp" alt="Analysen: Sätze pro Woche und Volumen pro Muskelgruppe im Netzdiagramm" width="720" height="1600" loading="lazy"></div>
         <figcaption>Volumen pro Muskel<span class="tag">Premium</span><small>Ungleichgewichte erkennen, bevor sie dich bremsen</small></figcaption>
       </figure>
+    </div>
     </div>
   </section>
 
@@ -450,21 +619,28 @@
   </section>
 
   <!-- 5 · Stats -->
-  <section>
-    <div class="wrap">
+  <section class="scene c" id="scene-c">
+    <div class="stage" aria-hidden="true">
+      <div class="layer c-floor"></div>
+      <div class="c-shadow"></div>
+      <div class="c-plate"><div class="tumble"></div><div class="face"></div></div>
+      <div class="layer tint"></div>
+      <canvas></canvas>
+    </div>
+    <div class="scene-content"><div class="wrap">
       <span class="eyebrow reveal">Schon drin</span>
       <h2 class="h2 reveal d1">Ab Tag eins startklar.</h2>
       <div class="stats">
-        <div class="stat reveal"><strong>919</strong><span>Übungen, jede mit Anleitung</span></div>
-        <div class="stat reveal d1"><strong>52</strong><span>Programme, von Ganzkörper bis PPL</span></div>
-        <div class="stat reveal d2"><strong>4,8 Mio.</strong><span>Produkte zum Scannen oder Suchen, über Open Food Facts</span></div>
-        <div class="stat reveal d3"><strong>17</strong><span>Muskeln, in den Analysen Woche für Woche verfolgt</span></div>
+        <div class="stat"><strong>915</strong><span>Übungen, jede mit Anleitung</span></div>
+        <div class="stat"><strong>49</strong><span>Programme, von Ganzkörper bis PPL</span></div>
+        <div class="stat"><strong>4,8 Mio.</strong><span>Produkte zum Scannen oder Suchen, über Open Food Facts</span></div>
+        <div class="stat"><strong>17</strong><span>Muskeln, in den Analysen Woche für Woche verfolgt</span></div>
       </div>
       <p class="privacy-line reveal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
         <span><b>Keine Werbung. Keine Analyse. Keine Tracker.</b> Was du einträgst, wird auf deinem Handy gespeichert und geht nur in die Cloud, wenn du Sync einschaltest. <a href="/de/privacy.html">Datenschutzerklärung lesen</a>.</span>
       </p>
-    </div>
+    </div></div>
   </section>
 
   <!-- 6 · Final CTA -->
@@ -519,6 +695,280 @@
   document.querySelectorAll(".arrows button").forEach((b) =>
     b.addEventListener("click", () =>
       carousel.scrollBy({ left: Number(b.dataset.dir) * carousel.clientWidth * 0.8, behavior: "smooth" })));
+
+  // ── Scroll scenes ──────────────────────────────────────────────────────────
+  // Each scene turns "how far has its section scrolled past" into p (0 → 1) and draws itself from p
+  // alone, so scrolling back rewinds it. Only transforms and opacity change, which the GPU handles.
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const span = (p, from, to) => clamp((p - from) / (to - from)); // p re-scaled to one part of the scene
+
+  // Chalk dust on a canvas: a burst at the impact, then fine specks settling. Stops itself when done.
+  function makeDust(canvas) {
+    const ctx = canvas.getContext("2d");
+    const puff = document.createElement("canvas"); // one soft blob, stamped for every particle
+    puff.width = puff.height = 128;
+    const pc = puff.getContext("2d"), g = pc.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, "rgba(255,255,255,.55)"); g.addColorStop(.4, "rgba(255,255,255,.2)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    pc.fillStyle = g; pc.fillRect(0, 0, 128, 128);
+    let bits = [], raf = 0, last = 0;
+
+    function frame(now) {
+      const dt = Math.min(.05, Math.max(0, (now - last) / 1000)), w = canvas.width, h = canvas.height;
+      last = now;
+      ctx.clearRect(0, 0, w, h);
+      for (const b of bits) {
+        b.age += dt;
+        if (b.age >= b.life) continue;
+        const drag = Math.exp(-b.drag * dt), life = b.age / b.life;
+        b.vx *= drag; b.vy = b.vy * drag + b.fall * dt;
+        b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.grow * dt;
+        ctx.globalAlpha = b.alpha * Math.min(1, b.age * 12) * (1 - life) * (1 - life * .4);
+        ctx.drawImage(puff, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
+      }
+      bits = bits.filter((b) => b.age < b.life);
+      raf = bits.length ? requestAnimationFrame(frame) : 0;
+      if (!raf) ctx.clearRect(0, 0, w, h);
+    }
+
+    return {
+      // clouds: how many puffs; y: where they start (fraction of the height); power: how hard they fly
+      burst({ clouds = 90, specks = 80, y = .97, power = 1 } = {}) {
+        const w = canvas.width = canvas.clientWidth, h = canvas.height = canvas.clientHeight;
+        const u = Math.max(w, h) * power, rnd = (a, b) => a + Math.random() * (b - a);
+        bits = [];
+        for (let i = 0; i < clouds; i++) { // two clouds, thrown out to the sides
+          const side = i % 2 ? 1 : -1;
+          bits.push({ x: w * (.5 + side * rnd(.15, .55)), y: h * rnd(y - .07, y + .07), vx: side * u * rnd(.02, .4), vy: -u * rnd(.05, .5),
+            r: u * rnd(.02, .07), grow: u * rnd(.02, .07), drag: 2.6, fall: u * .02, age: 0, life: rnd(1.2, 3.2), alpha: rnd(.12, .4) });
+        }
+        for (let i = 0; i < specks; i++) { // specks that hang in the air
+          bits.push({ x: w * rnd(0, 1), y: h * rnd(y - .77, y + .03), vx: u * rnd(-.06, .06), vy: -u * rnd(0, .12),
+            r: rnd(1.5, 4), grow: 0, drag: 1.2, fall: u * .012, age: 0, life: rnd(3, 8), alpha: rnd(.4, 1) });
+        }
+        last = performance.now();
+        if (!raf) raf = requestAnimationFrame(frame);
+      },
+      clear() { bits = []; },
+    };
+  }
+
+  // Counts a stat up to the number in the HTML, keeping that language's format ("4,8 Mio.").
+  // Screen readers get the real number the whole time.
+  function makeCounter(el) {
+    const text = el.textContent, m = text.match(/\d+(?:([.,])(\d+))?/);
+    const target = Number(m[0].replace(",", ".")), decimals = m[2] ? m[2].length : 0;
+    const write = (v) => text.replace(m[0], v.toFixed(decimals).replace(".", m[1] || "."));
+    const real = document.createElement("span"), shown = document.createElement("span");
+    real.className = "sr-only"; real.textContent = text;
+    shown.setAttribute("aria-hidden", "true"); shown.textContent = text;
+    el.replaceChildren(real, shown);
+    return () => {
+      const start = performance.now();
+      requestAnimationFrame(function tick(now) {
+        const t = clamp((now - start) / 900);
+        shown.textContent = t < 1 ? write(target * (1 - Math.pow(1 - t, 3))) : text;
+        if (t < 1) requestAnimationFrame(tick);
+      });
+    };
+  }
+
+  // Calls onHit once each time p passes the impact on the way down, and re-arms when the visitor has
+  // scrolled well back up. A page opened (or reloaded) below the impact just shows the result.
+  function makeImpact(section, at, { onHit, onRearm }) {
+    const stage = section.querySelector(".stage");
+    let armed = true, first = true;
+    return (p) => {
+      if (p >= at && armed) {
+        armed = false;
+        if (!first) {
+          stage.classList.remove("shake"); void stage.offsetWidth; stage.classList.add("shake");
+        }
+        onHit(!first);
+      } else if (p < at - .25 && !armed) {
+        armed = true;
+        onRearm();
+      }
+      first = false;
+    };
+  }
+
+  function makeSceneA(section) {
+    const find = (q) => section.querySelector(q);
+    const stack = find(".a-stack"), middle = find(".a-middle"), end = find(".a-end"), shade = find(".shade");
+    const dust = makeDust(find("canvas"));
+    const IMPACT = .7;
+    const impact = makeImpact(section, IMPACT, {
+      onHit(live) { if (live) dust.burst({ clouds: 36, specks: 50, y: .42, power: .6 }); },
+      onRearm: dust.clear,
+    });
+    return {
+      section,
+      draw(p) {
+        const pull = span(p, .04, IMPACT);
+        const lift = 1 - Math.pow(1 - pull, 1.7); // quick at first, so there is time to see the pull
+        stack.style.transform = `translate(-50%, ${lift * -88}vh)`;
+        // Three photos of one repetition, each laid over the one before.
+        middle.style.opacity = span(pull, .6, .67);
+        end.style.opacity = span(pull, .86, .93);
+        shade.style.opacity = span(p, .9, 1) * .4;
+        impact(p);
+      },
+      reset() {
+        for (const el of [stack, middle, end, shade]) el.style.cssText = "";
+        dust.clear();
+      },
+    };
+  }
+
+  function makeSceneB(section) {
+    const find = (q) => section.querySelector(q);
+    const stage = find(".stage"), cam = find(".b-cam"), poses = [...section.querySelectorAll(".pose")];
+    const shade = find(".shade"), plate = find(".b-plate"), spin = find(".spin"), dark = find(".dark"), sleeve = find(".sleeve");
+    // Where the plate is in each photo: centre x, y and radius, as fractions of its width / height / width.
+    const PLATES = [[.6398, .7413, .1114], [.4931, .7172, .1077], [.3623, .7170, .1085], [.3405, .7135, .1033], [.2646, .7160, .1015], [.1846, .7117, .1015]];
+    const dust = makeDust(find("canvas"));
+    const LAST = PLATES.length - 1, RATIO = 2752 / 1536, mix = (a, b, t) => a + (b - a) * t;
+    const IMPACT = .6;
+    const impact = makeImpact(section, IMPACT, {
+      onHit(live) {
+        if (!live) return;
+        plate.classList.remove("settle"); void plate.offsetWidth; plate.classList.add("settle");
+        dust.burst({ clouds: 40, specks: 50, power: .7 });
+      },
+      onRearm: dust.clear,
+    });
+    return {
+      section,
+      draw(p) {
+        const t = span(p, .05, .38), zoom = Math.pow(span(p, .4, IMPACT), 1.5);
+        const vw = stage.clientWidth, vh = stage.clientHeight, full = plate.offsetWidth / 2;
+
+        // The photos: as wide as the panel, or wider on tall screens, where the camera then follows the plate.
+        const w = Math.max(vw + 28, (vw < 820 ? .62 : .92) * vh * RATIO), h = w / RATIO, spare = w - vw;
+        const left = -spare * mix(clamp((PLATES[0][0] * w - .42 * vw) / spare), clamp((PLATES[LAST][0] * w - .5 * vw) / spare), t);
+        const low = vh - h, top = mix(Math.max(low, 76 - .055 * h), low, t); // head below the navbar first, then down to the floor
+
+        // The plate rolls through its positions at an even speed; each photo takes over halfway to the next one.
+        const goal = mix(PLATES[0][0], PLATES[LAST][0], t);
+        let k = 0;
+        while (k < LAST - 1 && PLATES[k + 1][0] > goal) k++;
+        const at = k + (PLATES[k][0] - goal) / (PLATES[k][0] - PLATES[k + 1][0]), [x, y, r] = PLATES[k].map((v, n) => mix(v, PLATES[k + 1][n], at - k));
+        poses.forEach((el, n) => {
+          if (n) el.style.opacity = span(at, n - .56, n - .44);
+          el.style.transform = `translateX(${clamp(1 - Math.abs(at - n)) && (x - PLATES[n][0]) * w * .5}px)`; // glides along with the plate
+        });
+
+        // Then the camera moves in: the plate goes to the centre and grows until it fills the panel.
+        const start = r * w * 1.04, radius = start * Math.pow(full / start, zoom);
+        const cx = mix(left + x * w, vw / 2, zoom), cy = mix(top + y * h, vh / 2, zoom);
+        cam.style.width = `${w}px`; cam.style.height = `${h}px`;
+        cam.style.transformOrigin = `${x * w}px ${y * h}px`;
+        cam.style.transform = `translate(${cx - x * w}px, ${cy - y * h}px) scale(${Math.pow(radius / start, .6)})`;
+        plate.style.transform = `translate(${cx - vw / 2}px, ${cy - vh / 2}px) scale(${radius / full})`;
+        // Rolling without slipping: distance / radius is the angle. A last turn while the camera moves in;
+        // at rest it only turns a little as the screenshots are swiped.
+        spin.style.transform = `rotate(${(x - PLATES[LAST][0]) / .106 + (1 - zoom) * 1.9 - carousel.scrollLeft * .0002}rad)`;
+        dark.style.opacity = (1 - zoom) * .5;
+        sleeve.style.opacity = 1 - span(zoom, 0, .5);
+        shade.style.opacity = zoom * .8;
+        impact(p);
+      },
+      reset() {
+        for (const el of [cam, shade, plate, spin, dark, sleeve, ...poses]) el.style.cssText = "";
+        dust.clear();
+      },
+    };
+  }
+
+  function makeSceneC(section) {
+    const find = (q) => section.querySelector(q);
+    const floor = find(".c-floor"), shadow = find(".c-shadow");
+    const plate = find(".c-plate"), tumble = find(".tumble"), face = find(".face");
+    const dust = makeDust(find("canvas"));
+    const counters = [...section.querySelectorAll(".stat strong")].map(makeCounter);
+    const IMPACT = .6;
+    let counted = false;
+    const impact = makeImpact(section, IMPACT, {
+      onHit(live) {
+        section.classList.remove("waiting");
+        if (live) {
+          dust.burst();
+          if (!counted) counters.forEach((count) => count());
+        }
+        counted = true;
+      },
+      onRearm: dust.clear,
+    });
+    section.classList.add("waiting");
+
+    return {
+      section,
+      draw(p) {
+        const fall = Math.pow(span(p, .18, IMPACT), 2); // squared: it speeds up like a real fall
+        floor.style.transform = `scale(${1.1 - .1 * span(p, 0, IMPACT)})`;
+        // Starts fully above the panel and hidden, so the floor is empty until the fall begins.
+        plate.style.visibility = fall > 0 ? "visible" : "hidden";
+        plate.style.transform = `translateY(calc((8vh + var(--d) * .7) * ${fall - 1})) scale(${.35 + .65 * fall})`;
+        // Two photos of one plate: it tumbles in tilted, then turns to face us just before the impact.
+        const turn = span(p, .525, .555);
+        tumble.style.visibility = fall > 0 && turn < 1 ? "visible" : "hidden";
+        tumble.style.transform = `rotate(${(1 - fall) * -35}deg)`;
+        face.style.opacity = turn;
+        face.style.transform = `perspective(160vmax) rotateZ(${(1 - fall) * -22}deg) rotateX(${(1 - fall) * 55}deg)`;
+        shadow.style.transform = `scale(${.25 + .75 * fall})`;
+        shadow.style.opacity = fall;
+
+        impact(p);
+      },
+      reset() { // reduced motion was switched on: back to the CSS final frame
+        for (const el of [floor, plate, tumble, face, shadow]) el.style.cssText = "";
+        section.classList.remove("waiting");
+        dust.clear();
+      },
+    };
+  }
+
+  // Scene photos load shortly before they are needed, so they never slow down the first screen.
+  const loadScene = (el) => el.classList.add("near");
+  if ("IntersectionObserver" in window) {
+    const near = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { loadScene(e.target); near.unobserve(e.target); }
+    }, { rootMargin: "150% 0px" });
+    document.querySelectorAll(".scene").forEach((el) => near.observe(el));
+  } else {
+    document.querySelectorAll(".scene").forEach(loadScene);
+  }
+
+  // The hero's man hides behind the weight stack at first, so his photos wait for the page to finish.
+  const loadLate = () => document.getElementById("scene-a").classList.add("late");
+  if (document.readyState === "complete") loadLate(); else addEventListener("load", loadLate);
+
+  const root = document.documentElement;
+  const scenes = root.classList.contains("motion") ? [
+    makeSceneA(document.getElementById("scene-a")),
+    makeSceneB(document.getElementById("scene-b")),
+    makeSceneC(document.getElementById("scene-c")),
+  ] : [];
+  let queued = false;
+  function drawScenes() {
+    queued = false;
+    if (!root.classList.contains("motion")) return;
+    for (const scene of scenes) {
+      const r = scene.section.getBoundingClientRect();
+      if (r.bottom < -innerHeight || r.top > innerHeight * 2) continue; // far away: nothing to see
+      scene.draw(clamp(-r.top / Math.max(1, r.height - innerHeight)));
+    }
+  }
+  const queueDraw = () => { if (!queued) { queued = true; requestAnimationFrame(drawScenes); } };
+  if (scenes.length) {
+    addEventListener("scroll", queueDraw, { passive: true });
+    addEventListener("resize", queueDraw);
+    carousel.addEventListener("scroll", queueDraw, { passive: true });
+    matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (e) => {
+      if (e.matches) { root.classList.remove("motion"); scenes.forEach((s) => s.reset()); }
+    });
+    drawScenes();
+  }
 </script>
 </body>
 </html>
